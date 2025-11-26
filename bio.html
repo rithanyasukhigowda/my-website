@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sukhi Gowda — Resume & Bio</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-3gJwYp4yQ5kA2a7mZ7xU6vQ6Y4z0N4f4w5+v5c5R5q8=" crossorigin="anonymous"></script>
+  <meta name="description" content="Professional resume and bio site built with HTML/CSS/JS (jQuery)."> 
+  <style>
+    :root{--bg:#f4f6f9;--card:#ffffff;--accent:#2563eb;--muted:#6b7280;--glass: rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#111}
+    body{background:linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);} 
+    .container{max-width:1000px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    .avatar{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:28px}
+    .title{flex:1}
+    .title h1{margin:0;font-size:20px}
+    .title p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+    nav{display:flex;gap:8px}
+    .btn{background:var(--card);border:1px solid #e6e9ef;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.primary{background:var(--accent);color:#fff;border:none}
+    main .card{background:var(--card);border-radius:12px;padding:22px;margin-top:18px;box-shadow:0 6px 18px rgba(12,15,20,0.06)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr} .avatar{width:64px;height:64px}}
+
+    /* Resume styles */
+    .resume-header{display:flex;align-items:flex-start;gap:16px}
+    .name{font-family:Merriweather,serif;font-size:28px;margin:0}
+    .meta{color:var(--muted);font-size:13px}
+    .section{margin-top:14px}
+    .section h3{margin:0 0 8px 0;font-size:16px}
+    .item{padding:10px 0;border-top:1px dashed #eef2f6}
+    .item:first-of-type{border-top:none}
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{padding:6px 10px;border-radius:999px;border:1px solid #e6e9ef;font-size:13px}
+
+    /* Bio styles */
+    .bio p{line-height:1.55;color:#1f2937}
+
+    /* Side card */
+    .side-card{position:sticky;top:24px}
+    .contact-list{list-style:none;padding:0;margin:0}
+    .contact-list li{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:var(--muted)}
+
+    /* Footer */
+    footer{margin:28px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Print styles for resume */
+    @media print{
+      body{background:white}
+      nav, .btn, footer, .side-card{display:none}
+      .container{max-width:900px;margin:0;padding:0}
+      .grid{grid-template-columns:1fr}
+      main .card{box-shadow:none;border-radius:0}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar" id="avatar">SG</div>
+      <div class="title">
+        <h1>Sukhi Gowda</h1>
+        <p>Software Developer — Web, Security, & Research · Open to opportunities</p>
+      </div>
+      <nav>
+        <button class="btn" data-target="home">Home</button>
+        <button class="btn" data-target="resume">Resume</button>
+        <button class="btn" data-target="bio">Bio</button>
+        <button class="btn primary" id="printResume">Print / Save PDF</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="grid">
+        <div>
+          <!-- Home page -->
+          <section class="card page" id="home" style="display:block">
+            <h2 style="margin-top:0">Welcome</h2>
+            <p style="color:var(--muted)">This is a compact professional website with a resume and longer bio. Use the navigation above to switch pages. The resume view is print-friendly — use the <strong>Print / Save PDF</strong> button to generate a PDF from your browser.</p>
+            <div class="section">
+              <h3>Quick links</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                <a class="btn" href="#" data-target="resume">Open Resume</a>
+                <a class="btn" href="#" data-target="bio">Read Bio</a>
+                <a class="btn" href="mailto:you@example.com">Email me</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Resume page -->
+          <section class="card page" id="resume" style="display:none">
+            <div class="resume-header">
+              <div>
+                <h1 class="name">Sukhi Gowda</h1>
+                <div class="meta">Full‑stack Developer · Web Security Enthusiast · Researcher</div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>Summary</h3>
+              <p class="meta">Results-driven developer with experience in web applications, cryptography experiments, and teaching. Strong background in algorithmic problem solving and full-stack development.</p>
+            </div>
+
+            <div class="section">
+              <h3>Experience</h3>
+              <div class="item">
+                <strong>Software Developer — Acme Tech</strong>
+                <div class="meta">2022 — Present</div>
+                <p>Built scalable web features, implemented security improvements, and maintained CI/CD pipelines. Collaborated on design and architecture for two major product launches.</p>
+              </div>
+              <div class="item">
+                <strong>Research Intern — Crypto Lab</strong>
+                <div class="meta">2021 — 2022</div>
+                <p>Worked on image encryption prototypes and evaluated diffusion/permutation approaches for secure image storage.</p>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>Education</h3>
+              <div class="item">
+                <strong>B.Tech, Computer Science</strong>
+                <div class="meta">University of Anywhere — 2018</div>
+                <p>Relevant coursework: Algorithms, Computer Security, Web Systems.</p>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>Skills</h3>
+              <div class="skill-list">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">jQuery</div>
+                <div class="skill">Node.js</div>
+                <div class="skill">Python</div>
+                <div class="skill">Cryptography</div>
+                <div class="skill">Git</div>
+                <div class="skill">Docker</div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>Projects</h3>
+              <div class="item">
+                <strong>Image-Encrypt Demo</strong>
+                <div class="meta">GitHub · Demo</div>
+                <p>Interactive in-browser image encryption demo demonstrating permutation & diffusion, with key-sensitivity tests.</p>
+              </div>
+              <div class="item">
+                <strong>Web App: Registration System</strong>
+                <div class="meta">Personal</div>
+                <p>Full-stack web app (HTML/CSS/JS/PHP) for collecting registrations and displaying formatted results on submission.</p>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Bio page -->
+          <section class="card page" id="bio" style="display:none">
+            <div class="bio">
+              <h2 style="margin-top:0">About Me</h2>
+              <p>I’m a developer who enjoys building usable software and exploring security problems. I like to make clean, documented demos that teach concepts — for instance an in-browser image-encryption demo that highlights how small key changes break decryption.</p>
+
+              <div class="section">
+                <h3>Background</h3>
+                <p>I studied computer science and have worked on full-stack web projects as well as research-oriented prototypes. My interests include web security, cryptography, and systems design. I value readable code, good tests, and clear documentation.</p>
+              </div>
+
+              <div class="section">
+                <h3>Interests & Hobbies</h3>
+                <p>Apart from coding I enjoy presenting at workshops, solving algorithmic puzzles, and learning about modern cryptography and privacy-preserving systems.</p>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Sidebar / Contact card -->
+        <aside class="side-card">
+          <div class="card">
+            <h3 style="margin-top:0">Contact</h3>
+            <ul class="contact-list">
+              <li><strong>Email:</strong>&nbsp;<span>you@example.com</span></li>
+              <li><strong>Location:</strong>&nbsp;<span>Bengaluru, India</span></li>
+              <li><strong>Website:</strong>&nbsp;<a href="#">your-site.example</a></li>
+            </ul>
+
+            <div class="section">
+              <h3>Quick actions</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn" id="downloadTxt">Download Resume (TXT)</button>
+                <button class="btn" id="toggleTheme">Toggle Theme</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3 style="margin-top:0">Summary</h3>
+            <p class="meta">Small, single-file site ready for hosting. Edit the content inside <code>index.html</code> and replace placeholders.</p>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <footer>
+      <div>Built with ❤️ · Edit and host anywhere — GitHub Pages, Netlify, Vercel</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple SPA navigation
+    $(function(){
+      function showPage(name){
+        $('.page').hide();
+        $('#' + name).show();
+        // update active nav (simple visual feedback)
+        $('nav .btn, a[data-target]').removeClass('active');
+      }
+
+      $('[data-target]').on('click', function(e){
+        e.preventDefault();
+        var t = $(this).data('target');
+        showPage(t);
+        // scroll top
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+
+      $('#printResume').on('click', function(){
+        // show resume page then print
+        showPage('resume');
+        setTimeout(function(){ window.print(); }, 200);
+      });
+
+      // Download resume as plain text
+      $('#downloadTxt').on('click', function(){
+        var text = '';
+        text += $('#resume .name').text() + '\n';
+        $('#resume .section').each(function(){
+          text += '\n' + $(this).find('h3').text() + '\n';
+          $(this).find('.item, p').each(function(){
+            var t = $(this).text().trim();
+            if(t) text += '- ' + t.replace(/\s+/g,' ') + '\n';
+          });
+        });
+        var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'Resume_Sukhi_Gowda.txt'; document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      // Simple theme toggle (light/dark)
+      var dark = false;
+      $('#toggleTheme').on('click', function(){
+        dark = !dark;
+        if(dark){
+          document.documentElement.style.setProperty('--bg','#0b1220');
+          document.documentElement.style.setProperty('--card','#071225');
+          document.documentElement.style.setProperty('--accent','#06b6d4');
+          document.documentElement.style.setProperty('--muted','#9ca3af');
+          $('body').css('color','#e6eef8');
+        } else {
+          document.documentElement.style.setProperty('--bg','#f4f6f9');
+          document.documentElement.style.setProperty('--card','#ffffff');
+          document.documentElement.style.setProperty('--accent','#2563eb');
+          document.documentElement.style.setProperty('--muted','#6b7280');
+          $('body').css('color','#111');
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>
